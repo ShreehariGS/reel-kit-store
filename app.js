@@ -364,18 +364,67 @@
     return `${Math.round(bytes / 1024)} KB`;
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[ch]));
+  }
+
+  function getApiRequest(fnName, localPath) {
+    const sb = cfg.supabase || {};
+    if (sb.url && sb.publishableKey) {
+      return {
+        url: `${sb.url.replace(/\/$/, '')}/functions/v1/${fnName}`,
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: sb.publishableKey,
+        },
+      };
+    }
+    return {
+      url: localPath,
+      headers: { 'Content-Type': 'application/json' },
+    };
+  }
+
   // ---- Checkout Form -> Server-Issued ZIP Download (product.html) ----
   const buyForm = document.getElementById('buy-form');
   const orderModal = document.getElementById('order-modal');
   if (buyForm && orderModal) {
+    const emailInput = buyForm.querySelector('#email');
+    const buyError = document.getElementById('buy-error');
     const dlLink = orderModal.querySelector('[data-ord-download]');
     const copyBtn = orderModal.querySelector('[data-ord-copy]');
     let currentDownloadUrl = '';
 
+    function showBuyError(msg) {
+      if (buyError) {
+        buyError.textContent = msg;
+        buyError.hidden = false;
+      } else {
+        alert(msg);
+      }
+    }
+
+    function clearBuyError() {
+      if (buyError) {
+        buyError.textContent = '';
+        buyError.hidden = true;
+      }
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener('input', clearBuyError);
+    }
+
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         if (!currentDownloadUrl) return;
-        const fullUrl = new URL(currentDownloadUrl, location.origin).href;
+        const fullUrl = new URL(currentDownloadUrl, location.href).href;
         try {
           await navigator.clipboard.writeText(fullUrl);
           copyBtn.textContent = 'Link copied!';
@@ -388,8 +437,14 @@
 
     buyForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = buyForm.querySelector('#email').value.trim();
-      if (!email) return;
+      clearBuyError();
+
+      const email = emailInput ? emailInput.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showBuyError('Please enter a valid email address before clicking Buy now.');
+        if (emailInput) emailInput.focus();
+        return;
+      }
 
       const btn = buyForm.querySelector('button[type="submit"]');
       const original = btn.textContent;
@@ -397,13 +452,20 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch('/api/orders', {
+        const req = getApiRequest('create-order', '/api/orders');
+        const res = await fetch(req.url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: req.headers,
           body: JSON.stringify({ email }),
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Could not create order.');
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch (_) {
+          throw new Error(`Unexpected server response (HTTP ${res.status}).`);
+        }
+        if (!res.ok) throw new Error(data.error || `Could not create order (HTTP ${res.status}).`);
 
         try {
           localStorage.setItem('demo_last_order', JSON.stringify(data));
@@ -430,7 +492,8 @@
         orderModal.hidden = false;
         document.body.style.overflow = 'hidden';
       } catch (err) {
-        alert(err.message || 'Something went wrong. Please try again.');
+        console.error('Buy now checkout error:', err);
+        showBuyError(err.message || 'Could not reach the server. Check your internet connection and try again.');
       } finally {
         btn.textContent = original;
         btn.disabled = false;
@@ -463,12 +526,19 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch('/api/lookup', {
+        const req = getApiRequest('lookup-order', '/api/lookup');
+        const res = await fetch(req.url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: req.headers,
           body: JSON.stringify({ email, paymentId }),
         });
-        const data = await res.json();
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch (_) {
+          throw new Error(`Unexpected server response (HTTP ${res.status}).`);
+        }
         findResult.hidden = false;
 
         if (!res.ok) {
@@ -481,10 +551,10 @@
         const sizeLabel = data.fileSize ? ` (${formatBytes(data.fileSize)})` : '';
         findResult.innerHTML = `
           <strong>Order verified!</strong>
-          <p style="margin:0.35rem 0 0;font-size:0.93rem;">Your download is ready for <strong>${data.email}</strong>.</p>
-          <div class="licence-code">Licence: ${data.licence}</div>
+          <p style="margin:0.35rem 0 0;font-size:0.93rem;">Your download is ready for <strong>${escapeHtml(data.email)}</strong>.</p>
+          <div class="licence-code">Licence: ${escapeHtml(data.licence)}</div>
           <div style="margin-top:0.95rem">
-            <a class="button main full" href="${data.downloadUrl}" download="${data.fileName}">Download ${data.fileName}${sizeLabel}</a>
+            <a class="button main full" href="${escapeHtml(data.downloadUrl)}" download="${escapeHtml(data.fileName)}">Download ${escapeHtml(data.fileName)}${sizeLabel}</a>
           </div>
         `;
       } catch (_) {

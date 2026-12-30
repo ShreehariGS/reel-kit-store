@@ -1,0 +1,11 @@
+# Supabase project configuration for reel-kit-store
+project_id = "vlphcgbqboimrbdgibnl"
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.lookup-order]
+verify_jwt = false
+
+[functions.download-product]
+verify_jwt = false

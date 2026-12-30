@@ -12,6 +12,11 @@ window.STORE_CONFIG = {
   price: 499,
   originalPrice: 2999,
   currency: '₹',
+  // Supabase public connection settings (safe to expose in browser; never put secret keys here)
+  supabase: {
+    url: 'https://vlphcgbqboimrbdgibnl.supabase.co',
+    publishableKey: 'sb_publishable_lIaDNI8Rcg9S514Vu_syBg_PnYd1pHz'
+  },
   // Set offer duration in seconds from first page load (e.g. 18h 25m 28s = 66328)
   offerSecondsRemaining: 18 * 3600 + 25 * 60 + 28,
   reels: [

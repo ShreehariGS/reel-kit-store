@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="site-header">
@@ -56,12 +56,13 @@
             </div>
           </div>
 
-          <form class="checkout-form" id="buy-form">
+          <form class="checkout-form" id="buy-form" novalidate>
             <div>
               <label class="field-label" for="email">Your email</label>
               <input class="field-input" id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
             </div>
             <button type="submit" class="button main full">Buy now for ₹499</button>
+            <div class="error-box" id="buy-error" hidden role="alert"></div>
             <p class="demo-note"><strong>Preview mode:</strong> Submitting opens a simulated instant-download receipt so you can test the flow with zero real payment.</p>
           </form>
 
@@ -176,7 +177,7 @@
     </div>
   </div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

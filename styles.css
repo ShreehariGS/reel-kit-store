@@ -302,6 +302,13 @@ h3 {
   transform: translateY(0);
 }
 
+.button.main:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  filter: none;
+}
+
 .button.main.full {
   width: 100%;
 }

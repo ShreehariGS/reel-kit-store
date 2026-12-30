@@ -229,11 +229,15 @@ http.createServer(async (req, res) => {
     return;
   }
 
-  res.writeHead(200, {
+  const headers = {
     'Content-Length': total,
     'Content-Type': contentType,
     'Accept-Ranges': 'bytes',
-  });
+  };
+  if (ext === '.html' || ext === '.js' || ext === '.css') {
+    headers['Cache-Control'] = 'no-cache';
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(filePath).pipe(res);
 }).listen(PORT, '127.0.0.1', () => {
   console.log(`Serving reel-kit-store at http://127.0.0.1:${PORT}`);
