@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Contact — Bujji Explains</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">Bujji <i class="flair">Explains</i></a>
+      <nav class="nav" aria-label="Main">
+        <a class="wide" href="index.html#reels">Reels</a>
+        <a class="wide" href="download.html">Download again</a>
+        <button type="button" class="nav-btn" data-open-chat>Chat</button>
+        <a class="cart-link" href="product.html">Get the kit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap slim">
+        <p class="kicker">Support</p>
+        <h1>Write to <i class="flair">us</i></h1>
+        <p class="lead">Questions before or after you buy come straight to us. Include your payment ID if you already bought the kit.</p>
+
+        <div class="panel" style="margin-top:2rem">
+          <form id="contact-form" class="checkout-form" style="margin-top:0">
+            <div>
+              <label class="field-label" for="c-email">Your email</label>
+              <input class="field-input" id="c-email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label class="field-label" for="c-payid">Payment ID (optional)</label>
+              <input class="field-input" id="c-payid" type="text" placeholder="pay_...">
+            </div>
+            <div>
+              <label class="field-label" for="c-msg">Message</label>
+              <textarea class="field-textarea" id="c-msg" placeholder="Tell us how we can help…" required></textarea>
+            </div>
+            <button type="submit" class="button main full">Send message</button>
+          </form>
+
+          <div class="result-box" id="contact-result" hidden>
+            <strong>Message received (demo)!</strong>
+            <p style="margin:0.3rem 0 0;font-size:0.93rem">Wire this form to Formspree, Resend, or a Cloudflare Worker to deliver real messages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="index.html">Bujji <i class="flair">Explains</i></a>
+          <p class="small" style="color:#c3c7d4;margin:0 0 0.5rem">Telugu Reel Kit. Make 3D explainer reels with AI.</p>
+          <p class="small" style="color:#9ba1b4;margin:0">Help: <a href="mailto:hello@bujjiexplains.example">hello@bujjiexplains.example</a></p>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="download.html">Download again</a></li>
+            <li><a href="download.html">Find my licence code</a></li>
+            <li><a href="download.html">Find my payment ID</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="policies.html#terms">Terms</a></li>
+            <li><a href="policies.html#delivery">Delivery</a></li>
+            <li><a href="policies.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        An independent product. Not made or approved by Anthropic, Google, Instagram or YouTube.
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

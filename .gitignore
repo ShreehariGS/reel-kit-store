@@ -1,0 +1,11 @@
+# Private orders and paid digital product deliverable
+private/
+
+# Dependencies & environment files
+node_modules/
+.env
+.env.*
+
+# OS metadata
+.DS_Store
+Thumbs.db
